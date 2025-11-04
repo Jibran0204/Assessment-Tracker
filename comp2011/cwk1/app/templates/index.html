@@ -1,0 +1,40 @@
+<html>
+    <head>
+        {% if title %}
+        <title>{{ title }}</title>
+        {% else %}
+        <title>No title</title>
+        {% endif %}
+    </head>
+
+    <body>
+        {% extends "base.html" %}
+
+
+        {% block content %}
+        <h2>Welcome home, {{user.name}}!</h2>
+        <p>All assessments are listed below:</p>
+
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Module Code</th>
+                <th>Deadline</th>
+                <th>Description</th>
+                <th>Completed</th>
+            </tr>
+            {% for assessment in assessments %}      
+            <tr>
+                <th><p>{{ assessment.Title }}</p></th>
+                <th><p>{{ assessment.moduleCode }}</p></th>
+                <th><p>{{ assessment.deadline.strftime('%Y-%m-%d') }}</p></th>
+                <th><p>{{ assessment.description }}</p></th>
+                <th><p>{{ assessment.completed }}</p></th>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endblock %}
+
+
+    </body>
+</html>

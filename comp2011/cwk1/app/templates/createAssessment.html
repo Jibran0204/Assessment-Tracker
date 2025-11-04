@@ -1,0 +1,79 @@
+<html>
+    <head>
+        {% if title %}
+        <title>{{ title }}</title>
+        {% else %}
+        <title>No title</title>
+        {% endif %}
+    </head>
+
+<body>  
+    {% extends "base.html" %}
+
+    
+    {% block content %}
+    <h1>Create an assessment!</h1>
+
+    <br>
+
+    <p>Title</p>
+    <form action="" method="post" name="Title">
+        {{ form.hidden_tag() }}
+    
+        {{ form.title(class_='form-control') }}
+        {% for error in form.title.errors %}
+            <div class="alert alert-danger" role="alert">
+            [{{ error }}]
+            </div>
+        {% endfor %}
+
+    <br>
+
+    <p>Module code</p>
+    <form action="" method="post" name="Module code">
+        {{ form.hidden_tag() }}
+    
+        {{ form.moduleCode(class_='form-control') }}
+        {% for error in form.moduleCode.errors %}
+            <div class="alert alert-danger" role="alert">
+            [{{ error }}]
+            </div>
+        {% endfor %}
+
+    <br>
+    
+    <p>Deadline</p>
+    <form action="" method="post" name="Deadline">
+        {{ form.hidden_tag() }}
+    
+        {{ form.deadline(class_='form-control') }}
+        {% for error in form.deadline.errors %}
+            <div class="alert alert-danger" role="alert">
+            [{{ error }}]
+            </div>
+        {% endfor %}
+
+    <br>
+
+    <p>Description</p>
+    <form action="" method="post" name="Description">
+        {{ form.hidden_tag() }}
+    
+        {{ form.description(class_='form-control') }}
+        {% for error in form.description.errors %}
+            <div class="alert alert-danger" role="alert">
+            [{{ error }}]
+            </div>
+        {% endfor %}
+
+    <br>
+
+    <input type="submit" class="btn btn-primary" value="Submit">    
+
+
+    
+    {% endblock %}
+
+
+</body>
+</html>
